@@ -39,7 +39,7 @@ sbatch scaling.sh
 
 ### Purdue Anvil
 
-`anvil/pi_test.sh` and `anvil/scaling.sh` use Anvil's `shared` partition. They load `gcc` and `anaconda`, both available on Anvil. Before submitting, set `--account` to the allocation name `mybalance` shows. Then, from the project folder on Anvil:
+`anvil/pi_test.sh` and `anvil/scaling.sh` use Anvil's `shared` partition. They load `gcc` and `anaconda`, both available on Anvil. They charge the `cis220051` allocation shown by `mybalance`. Then, from the project folder on Anvil:
 
 ```bash
 sbatch anvil/pi_test.sh

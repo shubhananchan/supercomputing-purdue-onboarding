@@ -9,8 +9,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=64
 #SBATCH --time=00:20:00
-# Replace with the allocation name `mybalance` shows on Anvil.
-#SBATCH --account=YOUR_ANVIL_ALLOCATION
+#SBATCH --account=cis220051
 
 export OMP_PROC_BIND=close
 export OMP_PLACES=cores
