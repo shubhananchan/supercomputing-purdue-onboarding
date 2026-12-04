@@ -16,10 +16,8 @@ export OMP_PROC_BIND=close
 export OMP_PLACES=cores
 
 module load gcc
-# If `module avail python` shows nothing on Anvil, use `module load anaconda`.
-# A missing module only prints an error; the job then falls back to the system
-# python3, and sweep.py skips the plot if matplotlib isn't available.
-module load python
+# Anaconda (default 2024.02-py311) ships matplotlib; Anvil's python/3.9.5 may not.
+module load anaconda
 
 g++ -std=c++17 -O2 -fopenmp main.cpp -o pi
 
