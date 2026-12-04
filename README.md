@@ -37,6 +37,15 @@ sbatch pi_test.sh
 sbatch scaling.sh
 ```
 
+### Purdue Anvil
+
+`anvil/pi_test.sh` and `anvil/scaling.sh` use Anvil's `shared` partition. Before submitting, set `--account` to the allocation name `mybalance` shows, and check `module avail python` (switch to `anaconda` if needed). Then, from the project folder on Anvil:
+
+```bash
+sbatch anvil/pi_test.sh
+sbatch anvil/scaling.sh
+```
+
 ## Practicing Slurm locally (no cluster account needed)
 
 `local-slurm/` builds a one-node Slurm cluster in Docker: `ubuntu:26.04` with Ubuntu's own Slurm 25.11, plus `slurmdbd` + MariaDB so `sacct` works, and stub `gcc`/`python` modules so the job scripts' `module load` lines run unmodified.
