@@ -28,6 +28,26 @@ python3 sweep.py          # produces speedup.png
 
 ![speedup](speedup.png)
 
+## Results (Purdue Anvil, one 128-core node)
+
+`anvil/scaling.sh` (job 22557459, 64 cores, 50 million darts, median of 3 runs):
+
+| Threads | Time (s) | Speedup | Efficiency |
+|---|---|---|---|
+| 1 | 1.6847 | 1.00 | 1.00 |
+| 2 | 0.8432 | 2.00 | 1.00 |
+| 4 | 0.4217 | 4.00 | 1.00 |
+| 8 | 0.2117 | 7.96 | 0.99 |
+| 16 | 0.1063 | 15.84 | 0.99 |
+| 32 | 0.0541 | 31.12 | 0.97 |
+| 64 | 0.0284 | 59.34 | 0.93 |
+
+`anvil/pi_test.sh` (job 22557629, 16 threads): π ≈ 3.1414459200, error 0.0001467336.
+
+Each Anvil core is slower than a laptop core (1.68 s vs 0.66 s on one thread), but Anvil keeps every thread on its own physical core, so it scales almost perfectly and finishes 5.5× faster than the laptop's best.
+
+![laptop vs Anvil speedup](speedup_comparison.png)
+
 ## Cluster (Slurm)
 
 `pi_test.sh` and `scaling.sh` have placeholder `--account`/`--partition` values — fill those in with your Purdue RCAC allocation once cluster access is approved, then:
